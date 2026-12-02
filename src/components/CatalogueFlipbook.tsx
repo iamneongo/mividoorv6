@@ -2,20 +2,13 @@
 
 import type { ComponentType, CSSProperties } from "react";
 import { forwardRef, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 
-const PDF_URL = "/mividoor/catalogue/catalogue-mivicomposite-2024.pdf";
+const PDF_URL = "/mividoor/catalogue/catalogue-mividoor-2027.pdf";
 
 type RenderedPage = {
   number: number;
   src: string;
-};
-
-type FlipBookHandle = {
-  pageFlip: () => {
-    flipNext: (corner?: "top" | "bottom") => void;
-    flipPrev: (corner?: "top" | "bottom") => void;
-  };
 };
 
 const CataloguePage = forwardRef<HTMLDivElement, { page: RenderedPage }>(function CataloguePage(
@@ -25,19 +18,30 @@ const CataloguePage = forwardRef<HTMLDivElement, { page: RenderedPage }>(functio
   return (
     <article ref={ref} className="relative h-full w-full overflow-hidden bg-white" aria-label={`Trang ${page.number}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={page.src} alt={`Trang ${page.number} của Catalogue Mivicomposite 2024`} className="h-full w-full object-contain" draggable={false} />
+      <img src={page.src} alt={`Trang ${page.number} của Catalogue Mividoor 2027`} className="h-full w-full object-contain" draggable={false} />
       <span className="absolute bottom-3 right-4 text-[10px] font-medium text-slate-400 sm:bottom-4 sm:right-5">{page.number}</span>
     </article>
   );
 });
 
+function canvasToObjectUrl(canvas: HTMLCanvasElement) {
+  return new Promise<string>((resolve, reject) => {
+    canvas.toBlob((blob) => {
+      if (!blob) {
+        reject(new Error("Không thể tạo ảnh catalogue"));
+        return;
+      }
+      resolve(URL.createObjectURL(blob));
+    }, "image/jpeg", 0.82);
+  });
+}
+
 export function CatalogueFlipbook() {
   const [FlipBook, setFlipBook] = useState<ComponentType<any> | null>(null);
   const [pages, setPages] = useState<RenderedPage[]>([]);
-  const [currentPage, setCurrentPage] = useState(1);
   const [progress, setProgress] = useState({ rendered: 0, total: 0 });
   const [loadError, setLoadError] = useState(false);
-  const bookRef = useRef<FlipBookHandle | null>(null);
+  const renderedUrlsRef = useRef<string[]>([]);
 
   useEffect(() => {
     let isCurrent = true;
@@ -56,9 +60,12 @@ export function CatalogueFlipbook() {
         setProgress({ rendered: 0, total: pdfDocument.numPages });
         setFlipBook(() => FlipBookComponent as unknown as ComponentType<any>);
 
+        const pendingPages: RenderedPage[] = [];
         for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {
           const page = await pdfDocument.getPage(pageNumber);
-          const viewport = page.getViewport({ scale: 1.18 });
+          // A 1x A4 render matches the largest displayed size. Rendering larger
+          // pages first made the browser do unnecessary work for every page.
+          const viewport = page.getViewport({ scale: 1 });
           const canvas = document.createElement("canvas");
           const context = canvas.getContext("2d", { alpha: false });
           if (!context) throw new Error("Canvas is unavailable");
@@ -68,12 +75,25 @@ export function CatalogueFlipbook() {
           context.fillStyle = "#ffffff";
           context.fillRect(0, 0, canvas.width, canvas.height);
           await page.render({ canvas, canvasContext: context, viewport }).promise;
+          const src = await canvasToObjectUrl(canvas);
           if (isCurrent) {
-            setPages((loadedPages) => [...loadedPages, {
-              number: pageNumber,
-              src: canvas.toDataURL("image/jpeg", 0.88),
-            }]);
-            setProgress({ rendered: pageNumber, total: pdfDocument.numPages });
+            renderedUrlsRef.current.push(src);
+            const renderedPage = { number: pageNumber, src };
+
+            // Show the cover immediately, then append remaining pages in small
+            // batches. This avoids 28 state updates while the book is opening.
+            if (pageNumber === 1) {
+              setPages([renderedPage]);
+              setProgress({ rendered: 1, total: pdfDocument.numPages });
+            } else {
+              pendingPages.push(renderedPage);
+              if (pendingPages.length === 3 || pageNumber === pdfDocument.numPages) {
+                const nextPages = pendingPages.splice(0);
+                setPages((loadedPages) => [...loadedPages, ...nextPages]);
+              }
+            }
+          } else {
+            URL.revokeObjectURL(src);
           }
         }
       } catch {
@@ -84,6 +104,8 @@ export function CatalogueFlipbook() {
     void prepareBook();
     return () => {
       isCurrent = false;
+      renderedUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+      renderedUrlsRef.current = [];
     };
   }, []);
 
@@ -112,7 +134,6 @@ export function CatalogueFlipbook() {
 
           {!loading && !loadError && FlipBook && (
             <FlipBook
-              ref={bookRef}
               className="catalogue-flipbook"
               style={{ margin: "0 auto" } as CSSProperties}
               width={595}
@@ -131,12 +152,11 @@ export function CatalogueFlipbook() {
               maxShadowOpacity={0.45}
               showCover
               mobileScrollSupport
-              clickEventForward={false}
+              clickEventForward
               useMouseEvents
               swipeDistance={24}
               showPageCorners
               disableFlipByClick={false}
-              onFlip={(event: { data: number }) => setCurrentPage(event.data + 1)}
               renderOnlyPageLengthChange
             >
               {pages.map((page) => <CataloguePage key={page.number} page={page} />)}
@@ -144,28 +164,6 @@ export function CatalogueFlipbook() {
           )}
         </div>
 
-        {!loading && !loadError && (
-          <div className="mt-5 flex items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => bookRef.current?.pageFlip().flipPrev("bottom")}
-              disabled={currentPage <= 1}
-              className="inline-flex size-11 items-center justify-center border border-black/10 bg-white text-ink transition hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
-              aria-label="Trang trước"
-            >
-              <ChevronLeft className="size-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => bookRef.current?.pageFlip().flipNext("bottom")}
-              disabled={currentPage >= pages.length}
-              className="inline-flex size-11 items-center justify-center border border-black/10 bg-white text-ink transition hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
-              aria-label="Trang tiếp"
-            >
-              <ChevronRight className="size-5" />
-            </button>
-          </div>
-        )}
       </div>
     </section>
   );
