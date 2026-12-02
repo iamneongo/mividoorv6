@@ -1,3 +1,4 @@
+import { catalogue2027LuxuryDoors, catalogue2027Products } from "@/lib/catalogue2027";
 import type {
   Category,
   ColorSwatch,
@@ -95,6 +96,7 @@ export const featuredProducts: Product[] = [
 ];
 
 export const productCatalog: Product[] = [
+  ...catalogue2027Products,
   {
     name: "Cửa Đi Epoxy",
     code: "MV-EPOXY-01",
@@ -884,7 +886,7 @@ export const luxuryDoors: LuxuryDoor[] = luxFiles.map((filename, i) => ({
     return { ...door, taglineHref: "/mau-o-kinh-la-sach/" };
   }
   return door;
-}).filter((door) => !["MIVI-LUX 08", "MIVI-LUX 10"].includes(door.code));
+}).filter((door) => !["MIVI-LUX 08", "MIVI-LUX 10"].includes(door.code)).concat(catalogue2027LuxuryDoors);
 
 /** Public-facing label for the Luxury collection. Keep the internal code stable. */
 export function formatLuxuryCode(code: string) {
