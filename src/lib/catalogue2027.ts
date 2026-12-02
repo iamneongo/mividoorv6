@@ -319,7 +319,7 @@ export const catalogue2027LuxuryDoors: LuxuryDoor[] = [
     "image": "/mividoor/images/watermarked-detail/luxury/catalogue-2027/mv-lux-08.webp"
   },
   {
-    "code": "MIVI-LUX 02-2027",
+    "code": "MIVI-LUX 14",
     "tagline": "Mẫu cửa Luxury",
     "image": "/mividoor/images/watermarked-detail/luxury/catalogue-2027/mv-lux-02.webp"
   },
@@ -329,7 +329,7 @@ export const catalogue2027LuxuryDoors: LuxuryDoor[] = [
     "image": "/mividoor/images/watermarked-detail/luxury/catalogue-2027/mv-lux-10.webp"
   },
   {
-    "code": "MIVI-LUX 01-2027",
+    "code": "MIVI-LUX 15",
     "tagline": "Mẫu cửa Luxury",
     "image": "/mividoor/images/watermarked-detail/luxury/catalogue-2027/mv-lux-01.webp"
   }

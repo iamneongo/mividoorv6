@@ -886,11 +886,12 @@ export const luxuryDoors: LuxuryDoor[] = luxFiles.map((filename, i) => ({
     return { ...door, taglineHref: "/mau-o-kinh-la-sach/" };
   }
   return door;
-}).filter((door) => !["MIVI-LUX 08", "MIVI-LUX 10"].includes(door.code)).concat(catalogue2027LuxuryDoors);
+}).filter((door) => !["MIVI-LUX 08", "MIVI-LUX 10"].includes(door.code)).concat(catalogue2027LuxuryDoors)
+  .sort((a, b) => a.code.localeCompare(b.code, "en", { numeric: true }));
 
 /** Public-facing label for the Luxury collection. Keep the internal code stable. */
 export function formatLuxuryCode(code: string) {
-  return `Mã ${code.replace("MIVI-", "MV-").replace(/-2027$/, "")}`;
+  return `Mã ${code.replace("MIVI-", "MV-")}`;
 }
 
 export const materials: Material[] = [
