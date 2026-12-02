@@ -890,7 +890,7 @@ export const luxuryDoors: LuxuryDoor[] = luxFiles.map((filename, i) => ({
 
 /** Public-facing label for the Luxury collection. Keep the internal code stable. */
 export function formatLuxuryCode(code: string) {
-  return `Mã ${code.replace("MIVI-", "MV-")}`;
+  return `Mã ${code.replace("MIVI-", "MV-").replace(/-2027$/, "")}`;
 }
 
 export const materials: Material[] = [
