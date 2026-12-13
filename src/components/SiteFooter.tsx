@@ -40,7 +40,7 @@ export function SiteFooter({ hideIntro = false }: { hideIntro?: boolean } = {}) 
         <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div>
             <h3 className="max-w-xs text-[28px] font-medium leading-[1.1] tracking-[-0.5px] text-[#111111] md:text-[32px]">
-              Cửa composite công nghệ{" "}
+              Cửa composite phủ phim công nghệ{" "}
               <span className="accent-serif text-brand">Đức</span>{" "}
               <SparkleIcon className="mb-1 inline size-5 text-brand" />
             </h3>

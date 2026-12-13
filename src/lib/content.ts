@@ -16,7 +16,7 @@ export const brand = {
   name: "MIVIDOOR",
   phone: "0943 39 35 39",
   email: "mivicompositevn@gmail.com",
-  tagline: "Cửa composite công nghệ Đức",
+  tagline: "Cửa composite phủ phim công nghệ Đức",
 };
 
 export const navLinks: NavLink[] = [
@@ -898,7 +898,7 @@ export const materials: Material[] = [
   { title: "Phôi PVC cao cấp", subtitle: "Tiêu chuẩn nhà máy", image: `${IMG}/phoi-pvc-v3.webp` },
   { title: "Keo Jowat Đức", subtitle: "Mividoor sử dụng", image: `${IMG}/keo-jowat-v3.webp` },
   { title: "Lớp phim PVC", subtitle: "Cao cấp dày dặn", image: `${IMG}/phim-pvc-v3.webp` },
-  { title: "Công nghệ phủ phim từ Đức", subtitle: "Máy Burkle nhập từ Đức", image: `${IMG}/burkle-machine-v3.webp` },
+  { title: "Phủ phim công nghệ Đức", subtitle: "Máy Burkle nhập từ Đức", image: `${IMG}/burkle-machine-v3.webp` },
   { title: "Dán cạnh biên keo PUR", subtitle: "Vào 4 cạnh cánh cửa", image: `${IMG}/pur-edge-banding-machine.webp` },
 ];
 
@@ -974,14 +974,14 @@ export const newsArticles: NewsItem[] = [
     slug: "mividoor-trien-lam-vietbuild-2026",
     title: "Mividoor tham gia Triển lãm Vietbuild 2026",
     excerpt: "Khám phá không gian trưng bày các mẫu cửa composite cao cấp và bộ sưu tập Mividoor Luxury mới nhất tại sự kiện.",
-    content: "<p>Mividoor tự hào thông báo sự góp mặt tại Triển lãm quốc tế Vietbuild 2026, sự kiện lớn nhất trong năm của ngành xây dựng và kiến trúc tại Việt Nam. Gian hàng của chúng tôi hứa hẹn sẽ mang đến những trải nghiệm không gian sống đỉnh cao thông qua các bộ sưu tập cửa composite cao cấp, đặc biệt là dòng Mividoor Luxury hoàn toàn mới.</p><p>Tại sự kiện, khách hàng sẽ có cơ hội trực tiếp trải nghiệm độ bền bỉ, khả năng chống nước tuyệt đối cùng những hoa văn thiết kế sắc nét nhờ công nghệ ép đùn và phủ phim chuẩn Đức. Mividoor luôn cam kết đem lại giá trị vượt thời gian cho mọi công trình.</p>",
+    content: "<p>Mividoor tự hào thông báo sự góp mặt tại Triển lãm quốc tế Vietbuild 2026, sự kiện lớn nhất trong năm của ngành xây dựng và kiến trúc tại Việt Nam. Gian hàng của chúng tôi hứa hẹn sẽ mang đến những trải nghiệm không gian sống đỉnh cao thông qua các bộ sưu tập cửa composite cao cấp, đặc biệt là dòng Mividoor Luxury hoàn toàn mới.</p><p>Tại sự kiện, khách hàng sẽ có cơ hội trực tiếp trải nghiệm độ bền bỉ, khả năng chống nước tuyệt đối cùng những hoa văn thiết kế sắc nét nhờ công nghệ ép đùn và kỹ thuật phủ phim công nghệ Đức. Mividoor luôn cam kết đem lại giá trị vượt thời gian cho mọi công trình.</p>",
     category: "Sự kiện",
     date: "Tháng 10, 2026",
   },
   {
     slug: "ra-mat-bo-suu-tap-mividoor-luxury",
     title: "Ra mắt Bộ sưu tập Mividoor Luxury",
-    excerpt: "Sự kết hợp hoàn hảo giữa công nghệ Đức và thiết kế tinh xảo, mang lại đẳng cấp cho không gian sống hiện đại.",
+    excerpt: "Sự kết hợp hoàn hảo giữa kỹ thuật phủ phim công nghệ Đức và thiết kế tinh xảo, mang lại đẳng cấp cho không gian sống hiện đại.",
     content: "<p>Tháng 9 vừa qua, Mividoor đã chính thức giới thiệu bộ sưu tập Mividoor Luxury, đánh dấu một bước đột phá mới trong lĩnh vực sản xuất cửa gỗ nhựa composite. Khác với các dòng cửa thông thường, Mividoor Luxury chú trọng vào sự cá nhân hóa qua từng đường phào chỉ nổi bật, các họa tiết CNC mềm mại và bảng màu đặc quyền.</p><p>Sản phẩm không chỉ đáp ứng yêu cầu khắt khe về thẩm mỹ tân cổ điển và hiện đại, mà còn kế thừa toàn bộ tính năng vượt trội: chống nước 100%, không cong vênh, chống mối mọt và cách âm hoàn hảo. Đây chắc chắn là lựa chọn không thể thiếu cho các dự án biệt thự, chung cư cao cấp và nhà phố hạng sang.</p>",
     category: "Tin tức",
     date: "Tháng 9, 2026",

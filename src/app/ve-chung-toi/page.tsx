@@ -12,8 +12,8 @@ import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Về Mividoor - Nhà máy cửa composite công nghệ Đức",
-  description: "Tìm hiểu Mividoor, nhà máy cửa composite công nghệ Đức với giải pháp cửa bền đẹp cho công trình Việt.",
+  title: "Về Mividoor - Nhà máy cửa composite phủ phim công nghệ Đức",
+  description: "Tìm hiểu Mividoor, nhà máy cửa composite phủ phim công nghệ Đức với giải pháp cửa bền đẹp cho công trình Việt.",
   alternates: { canonical: "https://mividoor.vn/ve-chung-toi/" },
 };
 

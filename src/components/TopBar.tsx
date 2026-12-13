@@ -4,7 +4,7 @@ export function TopBar() {
       <div className="flex animate-marquee items-center gap-8">
         {[...Array(6)].map((_, i) => (
           <div key={i} className="flex items-center gap-8">
-            <span>Cửa composite công nghệ Đức</span>
+            <span>Cửa composite phủ phim công nghệ Đức</span>
             <span className="opacity-60">•</span>
             <span>Bảo hành 10 năm</span>
             <span className="opacity-60">•</span>

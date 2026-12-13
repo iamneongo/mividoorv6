@@ -19,11 +19,11 @@ const slideContent = [
       <>
         Cửa composite
         <br />
-        công nghệ <span className="accent-serif italic text-brand" style={{ textShadow: "none" }}>Đức</span>
+        Phủ phim công nghệ <span className="accent-serif italic text-brand" style={{ textShadow: "none" }}>Đức</span>
       </>
     ),
     description:
-      "Mỗi bộ cửa được tạo nên từ nguyên vật liệu cao cấp kết hợp cùng công nghệ phủ phim đến từ Đức, hoàn thiện sắc nét vượt trội.",
+      "Mỗi bộ cửa được tạo nên từ nguyên vật liệu cao cấp kết hợp cùng kỹ thuật phủ phim công nghệ Đức, hoàn thiện sắc nét vượt trội.",
     linkText: "Khám phá sản phẩm",
     linkHref: "/san-pham",
   },

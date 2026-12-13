@@ -16,7 +16,7 @@ export function AboutIntro() {
     },
     {
       title: "Công nghệ hiện đại",
-      description: "Mividoor được sản xuất tối ưu từ nguyên vật liệu cao cấp theo tiêu chuẩn riêng, được công nghệ máy móc nhập từ Đức cho ra bộ cửa composite có độ thẩm mỹ cao và độ bền vượt trội.",
+      description: "Cửa composite Mividoor được sản xuất từ nguyên vật liệu cao cấp theo tiêu chuẩn riêng và phủ phim công nghệ Đức, tạo bề mặt đẹp và bền.",
       image: "/mividoor/images/mayburkle.jpg"
     }
   ];

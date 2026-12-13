@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://mividoor.vn"),
   title: "Cửa composite Mividoor",
   description:
-    "Mividoor — Cửa composite công nghệ Đức: Chống nước, chống mối mọt, cách âm cách nhiệt, bảo hành 10 năm. Hơn 10.000 bộ cửa đã bàn giao trên toàn quốc.",
+    "Mividoor — Cửa composite phủ phim công nghệ Đức: Chống nước, chống mối mọt, cách âm cách nhiệt, bảo hành 10 năm. Hơn 10.000 bộ cửa đã bàn giao trên toàn quốc.",
   verification: {
     google: "cnLMjmIL8pWY_gpNv83OkW9IKhuFnNwYRZtdbN7jurc",
     other: {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Cửa composite Mividoor",
     description:
-      "Cửa composite công nghệ Đức: Chống nước, chống mối mọt, cách âm cách nhiệt, bảo hành 10 năm.",
+      "Cửa composite phủ phim công nghệ Đức: Chống nước, chống mối mọt, cách âm cách nhiệt, bảo hành 10 năm.",
     url: "https://mividoor.vn/",
     images: [
       {
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Cửa composite Mividoor",
     description:
-      "Cửa composite công nghệ Đức: Chống nước, chống mối mọt, cách âm cách nhiệt, bảo hành 10 năm.",
+      "Cửa composite phủ phim công nghệ Đức: Chống nước, chống mối mọt, cách âm cách nhiệt, bảo hành 10 năm.",
     images: ["https://mividoor.vn/mividoor/images/banner-new-2.webp"],
   },
 };
