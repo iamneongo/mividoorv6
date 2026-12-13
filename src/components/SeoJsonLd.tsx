@@ -5,16 +5,7 @@ export function SeoJsonLd() {
     "https://www.facebook.com/mivicomposite",
     "https://www.tiktok.com/@mivicompositevn",
   ];
-  const address = {
-    "@type": "PostalAddress",
-    streetAddress: "52 Nguyễn Thị Nhung, Khu đô thị Vạn Phúc",
-    addressLocality: "Thủ Đức",
-    addressRegion: "Hồ Chí Minh",
-    postalCode: "700000",
-    addressCountry: "VN",
-  };
   const image = "https://mividoor.vn/mividoor/images/banner-new-2.webp";
-  const mapUrl = "https://maps.app.goo.gl/f9fEVaEyCGyk4BpSA";
   const openingHours = {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
@@ -32,7 +23,6 @@ export function SeoJsonLd() {
       image,
       email: brand.email,
       telephone: brand.phone,
-      address,
       sameAs: socialProfiles,
     },
       {
@@ -45,13 +35,6 @@ export function SeoJsonLd() {
         telephone: brand.phone,
         email: brand.email,
         priceRange: "$$",
-        address,
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 10.8441605,
-          longitude: 106.7125568,
-        },
-        hasMap: mapUrl,
         openingHoursSpecification: [openingHours],
         sameAs: socialProfiles,
         aggregateRating: {

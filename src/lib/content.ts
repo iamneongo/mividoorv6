@@ -951,10 +951,6 @@ export const colorSwatches: ColorSwatch[] = swatchHashes.map((h, i) => ({
 
 export const contactItems: ContactItem[] = [
   {
-    label: "Showroom HCM",
-    value: "52 Nguyễn Thị Nhung, KĐT Vạn Phúc, Thủ Đức, TP. HCM",
-  },
-  {
     label: "Mivicomposite - Nhà máy cửa composite Mividoor",
     value: "A1-10 đường số 2, KDC Miền Nam, Hưng Phú, TP. Cần Thơ",
   },

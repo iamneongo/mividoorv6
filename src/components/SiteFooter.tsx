@@ -82,9 +82,6 @@ export function SiteFooter({ hideIntro = false }: { hideIntro?: boolean } = {}) 
               Liên hệ
             </p>
             <span className="text-[14px] leading-[1.5] text-[#0d1717]">
-              Showroom HCM: 52 Nguyễn Thị Nhung, KĐT Vạn Phúc, Thủ Đức, TP. HCM
-            </span>
-            <span className="text-[14px] leading-[1.5] text-[#0d1717]">
               Nhà máy: A1-10 đường số 2, KDC Miền Nam, Hưng Phú, Cần Thơ
             </span>
           </div>
