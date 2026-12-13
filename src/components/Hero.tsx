@@ -19,7 +19,7 @@ const slideContent = [
       <>
         Cửa composite
         <br />
-        Phủ phim công nghệ <span className="accent-serif italic text-brand" style={{ textShadow: "none" }}>Đức</span>
+        phủ phim công nghệ <span className="accent-serif italic text-brand" style={{ textShadow: "none" }}>Đức</span>
       </>
     ),
     description:
