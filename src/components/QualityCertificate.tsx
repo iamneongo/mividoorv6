@@ -11,7 +11,8 @@ export function QualityCertificate() {
             <SparkleIcon className="size-4" /> Chứng nhận chất lượng
           </p>
           <h2 id="quality-certificate-title" className="mt-4 max-w-2xl text-[36px] font-medium leading-[1.1] tracking-[-0.03em] text-ink md:text-[50px]">
-            Chất lượng <span className="accent-serif whitespace-nowrap text-brand">chuẩn</span> quốc tế
+            Hệ thống quản lý chất lượng đạt chuẩn{" "}
+            <span className="accent-serif whitespace-nowrap text-brand">ISO 9001:2015</span>
           </h2>
           <p className="mt-6 max-w-2xl text-[17px] leading-[1.7] text-[#39445b]">
             Mivicomposite Việt Nam được chứng nhận hệ thống quản lý chất lượng ISO 9001:2015 trong lĩnh vực sản xuất và kinh doanh cửa gỗ nhựa composite.
